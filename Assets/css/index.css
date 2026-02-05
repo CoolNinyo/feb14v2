@@ -1,0 +1,152 @@
+:root {
+  --pink: #ff5e8a;
+  --glass: rgba(255, 255, 255, 0.12);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #141428, #2b0f1f);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* Main card */
+.container {
+  background: var(--glass);
+  backdrop-filter: blur(25px);
+  padding: 2.5rem;
+  border-radius: 25px;
+  text-align: center;
+  max-width: 420px;
+  width: 90%;
+  color: white;
+  box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+  position: relative;
+  z-index: 2;
+  animation: fadeIn 1.2s ease;
+}
+
+h1 {
+  font-size: 2rem;
+  margin-bottom: 1.5rem;
+}
+
+.main-heart {
+  font-size: 3rem;
+  animation: pulse 1.2s infinite;
+  margin-bottom: 1rem;
+}
+
+.buttons {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  margin-top: 1.5rem;
+}
+
+button {
+  padding: 12px 26px;
+  font-size: 1rem;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+#yesBtn {
+  background: white;
+  color: var(--pink);
+  font-weight: bold;
+}
+
+#yesBtn:hover {
+  transform: scale(1.1);
+}
+
+#noBtn {
+  background: transparent;
+  border: 2px solid white;
+  color: white;
+  position: relative;
+}
+
+#message {
+  margin-top: 1.5rem;
+  font-size: 1.1rem;
+  display: none;
+}
+
+/* Floating hearts */
+.heart {
+  position: absolute;
+  font-size: 20px;
+  animation: floatUp 4s linear forwards;
+  pointer-events: none;
+  opacity: 0.9;
+}
+
+/* Floating love words */
+.love-word {
+  position: absolute;
+  font-size: 14px;
+  color: #ffd1dc;
+  animation: wordFloat 5s ease forwards;
+  pointer-events: none;
+  white-space: nowrap;
+  opacity: 0.8;
+}
+
+@keyframes floatUp {
+  from {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-150vh) scale(1.6);
+    opacity: 0;
+  }
+}
+
+@keyframes wordFloat {
+  from {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-120vh);
+    opacity: 0;
+  }
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+  100% { transform: scale(1); }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  h1 {
+    font-size: 1.6rem;
+  }
+}
